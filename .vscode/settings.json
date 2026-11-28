@@ -1,0 +1,8 @@
+{
+  // Live Server: "Go Live" serves the built website in the site/ folder
+  // at http://localhost:5500/
+  "liveServer.settings.root": "/site",
+  "liveServer.settings.host": "localhost",
+  // Send index.html for page URLs like /summary, so refreshing a page works.
+  "liveServer.settings.file": "index.html"
+}
