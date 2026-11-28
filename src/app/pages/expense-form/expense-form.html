@@ -1,0 +1,83 @@
+<h2>{{ isEditing ? 'Edit Expense' : 'Add Expense' }}</h2>
+
+@if (notFound) {
+  <section class="box">
+    <p>That expense could not be found. It may have been deleted.</p>
+    <a routerLink="/transactions" class="button">Back to All Transactions</a>
+  </section>
+} @else {
+  <section class="box">
+    <form #expenseForm="ngForm" (ngSubmit)="save(expenseForm)" novalidate>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" placeholder="Example: Groceries"
+               [(ngModel)]="formData.description" #description="ngModel" required maxlength="60">
+        @if (description.invalid && description.touched) {
+          <p class="error">Enter a description.</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount (&dollar;)</label>
+        <input type="number" id="amount" name="amount" placeholder="0.00" step="0.01" min="0.01"
+               [(ngModel)]="formData.amount" #amount="ngModel" required>
+        @if (amount.invalid && amount.touched) {
+          <p class="error">Enter an amount greater than 0.</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" [(ngModel)]="formData.date" #date="ngModel" required>
+        @if (date.invalid && date.touched) {
+          <p class="error">Pick a date.</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category" [(ngModel)]="formData.category" #category="ngModel" required>
+          <option value="">-- Select a category --</option>
+          @for (name of categories; track name) {
+            <option [value]="name">{{ name }}</option>
+          }
+        </select>
+        @if (category.invalid && category.touched) {
+          <p class="error">Choose a category.</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        @for (method of paymentMethods; track method) {
+          <input type="radio" class="radio" name="payment" [id]="'pay-' + $index"
+                 [value]="method" [(ngModel)]="formData.payment">
+          <label [for]="'pay-' + $index" class="radio-label">{{ method }}</label>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="3" [(ngModel)]="formData.notes"></textarea>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="button">{{ isEditing ? 'Save Changes' : 'Save Expense' }}</button>
+        <a routerLink="/transactions" class="button button-gray">Cancel</a>
+
+        @if (isEditing) {
+          @if (confirmingDelete) {
+            <span class="confirm">
+              Delete this expense?
+              <button type="button" class="button button-red" (click)="deleteExpense()">Yes, delete</button>
+              <button type="button" class="button button-gray" (click)="confirmingDelete = false">No</button>
+            </span>
+          } @else {
+            <button type="button" class="button button-red-outline" (click)="confirmingDelete = true">Delete</button>
+          }
+        }
+      </div>
+    </form>
+  </section>
+}

@@ -1,0 +1,59 @@
+<h2>Monthly Summary</h2>
+
+<section class="box">
+  <div class="filter-form">
+    <div class="form-group">
+      <label for="month">Month</label>
+      <select id="month" [(ngModel)]="selectedMonth">
+        @for (key of months(); track key) {
+          <option [value]="key">{{ monthLabel(key) }}</option>
+        }
+      </select>
+    </div>
+    <div class="month-total">
+      <span class="small-text">Total for {{ monthLabel(selectedMonth()) }}</span>
+      <span class="big-number">{{ monthTotal() | currency }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="box">
+  <h3>Spending by Category - {{ monthLabel(selectedMonth()) }}</h3>
+
+  @if (byCategory().length === 0) {
+    <p class="empty">No expenses in this month. <a routerLink="/add">Add an expense.</a></p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th class="amount">Total</th>
+            <th class="amount">Percent</th>
+            <th class="chart-column hide-small">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of byCategory(); track row.name) {
+            <tr>
+              <td><span class="dot" [style.background-color]="row.color"></span>{{ row.name }}</td>
+              <td class="amount">{{ row.amount | currency }}</td>
+              <td class="amount">{{ row.percent.toFixed(1) }}%</td>
+              <td class="hide-small">
+                <div class="bar-background">
+                  <div class="bar" [style.width.%]="row.percent" [style.background-color]="row.color"></div>
+                </div>
+              </td>
+            </tr>
+          }
+          <tr class="total-row">
+            <td>Total</td>
+            <td class="amount">{{ monthTotal() | currency }}</td>
+            <td class="amount">100%</td>
+            <td class="hide-small"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

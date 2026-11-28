@@ -1,0 +1,439 @@
+/* Expense Tracker - CPSC 349 Final Project
+   Global styles shared by every page of the Angular app. */
+
+/* Universal selector */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: #333333;
+    background-color: #f2f4f3;
+}
+
+/* ---------- Header and navigation ---------- */
+header {
+    background-color: #2e6b4f;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+nav ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav li {
+    margin-left: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    background-color: #24553e;
+}
+
+/* The link for the page you are on */
+nav a.active {
+    background-color: white;
+    color: #2e6b4f;
+}
+
+/* ---------- Main content ---------- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #2e6b4f;
+    margin-top: 10px;
+}
+
+/* A white box with a border */
+.box {
+    background-color: white;
+    border: 1px solid #d5dbd8;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.box h3 {
+    margin-top: 0;
+}
+
+/* Row of summary boxes on the dashboard */
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-row .box {
+    flex: 1;
+    margin-right: 15px;
+    text-align: center;
+}
+
+.summary-row .box:last-child {
+    margin-right: 0;
+}
+
+.big-number {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2e6b4f;
+    margin: 10px 0;
+}
+
+.small-text {
+    font-size: 14px;
+    color: #777777;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    background-color: #2e6b4f;
+    color: white;
+    border: 1px solid #2e6b4f;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #24553e;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.button-gray {
+    background-color: white;
+    color: #333333;
+    border: 1px solid #999999;
+}
+
+.button-gray:hover {
+    background-color: #eeeeee;
+}
+
+/* ---------- Tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #e3ece7;
+    text-align: left;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #dddddd;
+}
+
+tr:hover td {
+    background-color: #f7f9f8;
+}
+
+.amount {
+    text-align: right;
+}
+
+.total-row td {
+    font-weight: bold;
+    border-top: 2px solid #2e6b4f;
+}
+
+/* Edit and Delete links in the transactions table */
+.edit-link {
+    color: #2e6b4f;
+}
+
+.delete-link {
+    color: #c0392b;
+    margin-left: 10px;
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Labels next to radio buttons stay on the same line */
+.radio-label {
+    display: inline;
+    font-weight: normal;
+    margin-right: 15px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    border: 1px solid #aaaaaa;
+}
+
+.radio {
+    width: auto;
+}
+
+/* Filter form on the transactions page */
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+}
+
+.filter-form .form-group {
+    flex: 1;
+    margin-right: 15px;
+    margin-bottom: 0;
+}
+
+/* ---------- Bar chart on the summary page ---------- */
+.bar-background {
+    background-color: #e6e6e6;
+    width: 100%;
+    height: 16px;
+}
+
+.bar {
+    height: 16px;
+}
+
+/* One color per category */
+.housing { background-color: #2e6b4f; }
+.food { background-color: #e08e3c; }
+.transportation { background-color: #7b68b5; }
+.utilities { background-color: #4a7fb5; }
+.shopping { background-color: #b5577a; }
+.entertainment { background-color: #3fa39a; }
+
+/* ---------- Footer ---------- */
+/* ---------- Added for the Angular app ---------- */
+
+/* Space between buttons that sit next to each other */
+.button + .button,
+.button + .confirm,
+.confirm .button {
+    margin-left: 8px;
+}
+
+.button-red {
+    background-color: #c0392b;
+    border-color: #c0392b;
+}
+
+.button-red:hover {
+    background-color: #a93226;
+}
+
+.button-red-outline {
+    background-color: white;
+    color: #c0392b;
+    border-color: #c0392b;
+}
+
+.button-red-outline:hover {
+    background-color: #fbeae8;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-buttons .button + .button,
+.form-buttons .confirm .button {
+    margin-left: 0;
+}
+
+.form-buttons .confirm {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.form-buttons .button-red-outline {
+    margin-left: auto;
+}
+
+.confirm {
+    font-weight: bold;
+}
+
+/* Validation messages under form fields */
+.error {
+    color: #c0392b;
+    font-size: 14px;
+    margin: 5px 0 0;
+}
+
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched {
+    border-color: #c0392b;
+}
+
+/* Edit / Delete in the table are buttons that look like links */
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: underline;
+    cursor: pointer;
+    color: #2e6b4f;
+    margin-left: 10px;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.empty {
+    color: #777777;
+}
+
+/* Wide tables scroll sideways on small screens instead of breaking the page */
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* Summary page */
+.month-total {
+    flex: 1;
+    text-align: right;
+}
+
+.month-total .big-number {
+    display: block;
+    margin: 0;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-direction: column;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    nav li {
+        margin-left: 0;
+    }
+
+    nav a {
+        display: block;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .box {
+        padding: 10px;
+    }
+
+    th,
+    td {
+        padding: 6px 3px;
+        font-size: 12px;
+    }
+
+    .summary-row,
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary-row .box,
+    .filter-form .form-group {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}
+
+.chart-column {
+    width: 35%;
+}
+
+@media (max-width: 600px) {
+    .hide-small {
+        display: none;
+    }
+
+    .month-total {
+        text-align: left;
+    }
+
+    .link-button {
+        font-size: 13px;
+    }
+}
+
+.link-button.delete-link {
+    color: #c0392b;
+}
+
+/* On phones, stack Edit and Delete so the table fits the screen */
+@media (max-width: 600px) {
+    .actions {
+        white-space: normal;
+    }
+
+    .actions a,
+    .actions .link-button {
+        display: block;
+        margin: 2px 0;
+    }
+}

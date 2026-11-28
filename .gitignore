@@ -1,0 +1,15 @@
+# Files that should NOT go to GitHub
+
+# Packages downloaded by "npm install" (anyone can re-download them)
+/node_modules
+
+# Angular's cache (re-created automatically)
+/.angular
+
+# Editor and system files
+# (keep the two .vscode files that set up Live Server)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
